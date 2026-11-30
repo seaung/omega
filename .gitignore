@@ -5,6 +5,11 @@ __pycache__/
 .ruff_cache/
 node_modules/
 frontend/dist/
+frontend/tailwind.config.js
+frontend/tailwind.config.d.ts
+frontend/vite.config.js
+frontend/vite.config.d.ts
+*.tsbuildinfo
 var/
 .codebuddy/
 .playwright-cli/
