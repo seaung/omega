@@ -1,0 +1,90 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123456
+      POSTGRES_DB: omega_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d omega_db']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    command: uvicorn main:create_app --factory --host 0.0.0.0 --port 9331
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_NAME: omega_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres123456
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    ports:
+      - '9331:9331'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./var:/app/var
+      - ./seed:/app/seed
+      - ./workflow:/app/workflow
+
+  worker:
+    build: .
+    command: celery -A app.tasks.celery_app.celery_app worker --loglevel=info --queues=celery
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_NAME: omega_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres123456
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    depends_on:
+      - api
+    volumes:
+      - ./var:/app/var
+      - ./seed:/app/seed
+      - ./workflow:/app/workflow
+
+  beat:
+    build: .
+    command: celery -A app.tasks.celery_app.celery_app beat --loglevel=info
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: postgres
+      DB_NAME: omega_db
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres123456
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+    depends_on:
+      - redis
+
+volumes:
+  postgres_data:
+  redis_data:

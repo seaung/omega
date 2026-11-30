@@ -1,0 +1,26 @@
+{
+  "rules": [
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "security_admin", "function_codes": ["vuln:view", "vuln:assign", "vuln:confirm", "vuln:retest", "vuln:close", "workflow:view", "workflow:operate"], "data_scope": "all", "operation_nodes": ["triage", "assign", "confirm", "retest", "close", "archive"], "priority": 10},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "security_operator", "function_codes": ["vuln:view", "vuln:assign", "vuln:confirm", "vuln:retest", "vuln:close", "workflow:view", "workflow:operate"], "data_scope": "org_tree", "operation_nodes": ["triage", "assign", "confirm", "retest", "close"], "priority": 20},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "asset_group_owner", "function_codes": ["asset:view", "vuln:view", "vuln:assign", "workflow:view", "workflow:operate"], "data_scope": "asset_group", "operation_nodes": ["triage", "assign", "confirm"], "priority": 30},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "asset_owner", "function_codes": ["asset:view", "vuln:view", "workflow:view", "workflow:operate"], "data_scope": "asset_group", "operation_nodes": ["confirm", "fix"], "priority": 40},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "app_system_owner", "function_codes": ["asset:view", "vuln:view", "vuln:confirm", "vuln:retest", "workflow:view", "workflow:operate"], "data_scope": "org_self", "operation_nodes": ["confirm", "retest"], "priority": 50},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "app_dev_owner", "function_codes": ["vuln:view", "vuln:fix", "workflow:view", "workflow:operate"], "data_scope": "assigned_only", "operation_nodes": ["fix"], "priority": 60},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "fix_owner", "function_codes": ["vuln:view", "vuln:fix", "workflow:view", "workflow:operate"], "data_scope": "assigned_only", "operation_nodes": ["fix"], "priority": 70},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "outsourcer", "function_codes": ["vuln:view", "vuln:fix", "workflow:view", "workflow:operate"], "data_scope": "assigned_only", "operation_nodes": ["fix"], "priority": 80},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "manager", "function_codes": ["vuln:view", "workflow:view", "report:view"], "data_scope": "org_tree", "operation_nodes": [], "priority": 90},
+    {"scene_code": "vulnerability_closure", "scene_name": "漏洞闭环", "role_code": "supervisor", "function_codes": ["vuln:view", "workflow:view", "report:view"], "data_scope": "org_tree", "operation_nodes": [], "priority": 95},
+
+    {"scene_code": "asset_operations", "scene_name": "资产运营", "role_code": "security_admin", "function_codes": ["asset:view", "asset:manage"], "data_scope": "all", "operation_nodes": [], "priority": 10},
+    {"scene_code": "asset_operations", "scene_name": "资产运营", "role_code": "asset_group_owner", "function_codes": ["asset:view", "asset:manage"], "data_scope": "asset_group", "operation_nodes": [], "priority": 20},
+    {"scene_code": "asset_operations", "scene_name": "资产运营", "role_code": "outsourcer", "function_codes": [], "data_scope": "assigned_only", "operation_nodes": [], "priority": 80},
+
+    {"scene_code": "user_management", "scene_name": "账号管理", "role_code": "sys_admin", "function_codes": ["user:view", "user:create", "user:update", "user:delete", "user:import", "user:export", "org:manage", "role:manage"], "data_scope": "all", "operation_nodes": [], "priority": 10},
+    {"scene_code": "user_management", "scene_name": "账号管理", "role_code": "security_admin", "function_codes": ["user:view"], "data_scope": "all", "operation_nodes": [], "priority": 20},
+    {"scene_code": "user_management", "scene_name": "账号管理", "role_code": "audit_admin", "function_codes": ["user:view", "audit:view"], "data_scope": "all", "operation_nodes": [], "priority": 30},
+
+    {"scene_code": "audit_report", "scene_name": "审计报表", "role_code": "audit_admin", "function_codes": ["audit:view", "report:view", "vuln:view", "workflow:view"], "data_scope": "all", "operation_nodes": [], "priority": 10},
+    {"scene_code": "audit_report", "scene_name": "审计报表", "role_code": "supervisor", "function_codes": ["report:view", "vuln:view", "workflow:view"], "data_scope": "org_tree", "operation_nodes": [], "priority": 20},
+    {"scene_code": "audit_report", "scene_name": "审计报表", "role_code": "manager", "function_codes": ["report:view", "vuln:view", "workflow:view"], "data_scope": "org_tree", "operation_nodes": [], "priority": 30}
+  ]
+}

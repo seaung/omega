@@ -1,0 +1,52 @@
+{
+  "permissions": [
+    {"code": "user:view", "name": "查看账号", "type": "api", "resource": "/api/v1/users", "action": "GET"},
+    {"code": "user:create", "name": "创建账号", "type": "api", "resource": "/api/v1/users", "action": "POST"},
+    {"code": "user:update", "name": "修改账号", "type": "api", "resource": "/api/v1/users", "action": "PUT"},
+    {"code": "user:delete", "name": "删除账号", "type": "api", "resource": "/api/v1/users", "action": "DELETE"},
+    {"code": "user:import", "name": "导入账号", "type": "api", "resource": "/api/v1/users/import", "action": "POST"},
+    {"code": "user:export", "name": "导出账号", "type": "api", "resource": "/api/v1/users/export", "action": "GET"},
+    {"code": "org:view", "name": "查看组织", "type": "api", "resource": "/api/v1/orgs", "action": "GET"},
+    {"code": "org:manage", "name": "管理组织", "type": "api", "resource": "/api/v1/orgs", "action": "POST"},
+    {"code": "role:view", "name": "查看角色", "type": "api", "resource": "/api/v1/roles", "action": "GET"},
+    {"code": "role:manage", "name": "管理角色", "type": "api", "resource": "/api/v1/roles", "action": "POST"},
+    {"code": "matrix:view", "name": "查看管理矩阵", "type": "api", "resource": "/api/v1/matrix", "action": "GET"},
+    {"code": "matrix:manage", "name": "配置管理矩阵", "type": "api", "resource": "/api/v1/matrix", "action": "POST"},
+    {"code": "asset:view", "name": "查看资产", "type": "api", "resource": "/api/v1/assets", "action": "GET"},
+    {"code": "asset:manage", "name": "管理资产", "type": "api", "resource": "/api/v1/assets", "action": "POST"},
+    {"code": "vuln:view", "name": "查看漏洞", "type": "api", "resource": "/api/v1/vulnerabilities", "action": "GET"},
+    {"code": "vuln:assign", "name": "派发漏洞", "type": "api", "resource": "/api/v1/vulnerabilities/assign", "action": "POST"},
+    {"code": "vuln:confirm", "name": "确认漏洞", "type": "api", "resource": "/api/v1/vulnerabilities/confirm", "action": "POST"},
+    {"code": "vuln:fix", "name": "修复漏洞", "type": "api", "resource": "/api/v1/vulnerabilities/fix", "action": "POST"},
+    {"code": "vuln:retest", "name": "复测漏洞", "type": "api", "resource": "/api/v1/vulnerabilities/retest", "action": "POST"},
+    {"code": "vuln:close", "name": "关闭漏洞", "type": "api", "resource": "/api/v1/vulnerabilities/close", "action": "POST"},
+    {"code": "vuln:import", "name": "导入漏洞", "type": "api", "resource": "/api/v1/vulnerabilities/import", "action": "POST"},
+    {"code": "vuln:export", "name": "导出漏洞", "type": "api", "resource": "/api/v1/vulnerabilities/export", "action": "GET"},
+    {"code": "workflow:view", "name": "查看流程", "type": "api", "resource": "/api/v1/workflow", "action": "GET"},
+    {"code": "workflow:operate", "name": "处理流程", "type": "api", "resource": "/api/v1/workflow", "action": "POST"},
+    {"code": "report:view", "name": "查看报表", "type": "api", "resource": "/api/v1/reports", "action": "GET"},
+    {"code": "audit:view", "name": "查看审计", "type": "api", "resource": "/api/v1/reports/audits", "action": "GET"},
+    {"code": "system:config", "name": "系统配置", "type": "api", "resource": "/api/v1/system", "action": "POST"}
+  ],
+  "roles": [
+    {"code": "sys_admin", "name": "系统管理员", "data_scope": "all", "is_system": true, "is_three_role": true, "three_role_code": "sys_admin", "permissions": ["user:view", "user:create", "user:update", "user:delete", "user:import", "user:export", "org:view", "org:manage", "role:view", "role:manage", "matrix:view", "system:config"], "operation_nodes": []},
+    {"code": "security_admin", "name": "安全保密管理员", "data_scope": "all", "is_system": true, "is_three_role": true, "three_role_code": "security_admin", "permissions": ["user:view", "role:view", "matrix:view", "matrix:manage", "asset:view", "asset:manage", "vuln:view", "vuln:assign", "vuln:confirm", "vuln:fix", "vuln:retest", "vuln:close", "vuln:import", "vuln:export", "workflow:view", "workflow:operate", "report:view"], "operation_nodes": ["discover", "triage", "assign", "confirm", "fix", "retest", "close", "archive"]},
+    {"code": "audit_admin", "name": "安全审计员", "data_scope": "all", "is_system": true, "is_three_role": true, "three_role_code": "audit_admin", "permissions": ["user:view", "org:view", "role:view", "matrix:view", "vuln:view", "workflow:view", "report:view", "audit:view"], "operation_nodes": []},
+    {"code": "manager", "name": "管理人员", "data_scope": "org_tree", "is_system": true, "permissions": ["user:view", "org:view", "asset:view", "vuln:view", "workflow:view", "report:view"], "operation_nodes": []},
+    {"code": "supervisor", "name": "监管人员", "data_scope": "org_tree", "is_system": true, "permissions": ["org:view", "vuln:view", "workflow:view", "report:view", "audit:view"], "operation_nodes": []},
+    {"code": "security_operator", "name": "安全管理员", "data_scope": "org_tree", "is_system": true, "permissions": ["asset:view", "vuln:view", "vuln:assign", "vuln:confirm", "vuln:retest", "vuln:close", "vuln:import", "vuln:export", "workflow:view", "workflow:operate", "report:view"], "operation_nodes": ["triage", "assign", "confirm", "retest", "close", "archive"]},
+    {"code": "asset_owner", "name": "资产负责人", "data_scope": "asset_group", "is_system": true, "permissions": ["asset:view", "vuln:view", "workflow:view", "workflow:operate"], "operation_nodes": ["confirm", "fix"]},
+    {"code": "asset_group_owner", "name": "资产组负责人", "data_scope": "asset_group", "is_system": true, "permissions": ["asset:view", "asset:manage", "vuln:view", "vuln:assign", "workflow:view", "workflow:operate"], "operation_nodes": ["triage", "assign", "confirm"]},
+    {"code": "app_dev_owner", "name": "应用开发负责人", "data_scope": "assigned_only", "is_system": true, "permissions": ["vuln:view", "vuln:fix", "workflow:view", "workflow:operate"], "operation_nodes": ["fix"]},
+    {"code": "app_system_owner", "name": "应用系统负责人", "data_scope": "org_self", "is_system": true, "permissions": ["asset:view", "vuln:view", "vuln:confirm", "vuln:retest", "workflow:view", "workflow:operate"], "operation_nodes": ["confirm", "retest"]},
+    {"code": "fix_owner", "name": "漏洞修复负责人", "data_scope": "assigned_only", "is_system": true, "permissions": ["vuln:view", "vuln:fix", "workflow:view", "workflow:operate"], "operation_nodes": ["fix"]},
+    {"code": "outsourcer", "name": "外包人员", "data_scope": "assigned_only", "is_system": true, "permissions": ["vuln:view", "vuln:fix", "workflow:view", "workflow:operate"], "operation_nodes": ["fix"]}
+  ],
+  "menus": [
+    {"name": "工作台", "type": "menu", "route_path": "/dashboard", "icon": "LayoutDashboard", "permission_code": "report:view", "order": 1},
+    {"name": "管理矩阵", "type": "menu", "route_path": "/matrix", "icon": "Grid", "permission_code": "matrix:view", "order": 2},
+    {"name": "组织账号", "type": "menu", "route_path": "/organization", "icon": "Users", "permission_code": "user:view", "order": 3},
+    {"name": "资产漏洞", "type": "menu", "route_path": "/assets", "icon": "Shield", "permission_code": "vuln:view", "order": 4},
+    {"name": "流程报表", "type": "menu", "route_path": "/workflow", "icon": "Activity", "permission_code": "workflow:view", "order": 5}
+  ]
+}
